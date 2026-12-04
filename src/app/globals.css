@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffdf8;
+  --foreground: #1e1b4b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Soft animated pastel gradients */
+@keyframes gradient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(3%, -3%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-2%, 2%, 0) scale(0.97);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(6deg);
+  }
+}
+
+@keyframes float-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 16px, 0) rotate(-6deg);
+  }
+}
+
+@keyframes float-orbit {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(8px, -10px, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(-8px, -8px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes cloud-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(22px, -6px, 0);
+  }
+}
+
+@keyframes twinkle-spin {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.92) rotate(-6deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16) rotate(8deg);
+  }
+}
+
+@keyframes character-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes character-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-14deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes workbook-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateY(-8deg) rotateX(3deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotateY(-4deg) rotateX(1deg);
+  }
+}
+
+@keyframes page-sway-right {
+  0%,
+  100% {
+    transform: rotate(9deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(12deg) translate3d(4px, -6px, 0);
+  }
+}
+
+@keyframes page-sway-left {
+  0%,
+  100% {
+    transform: rotate(-8deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-11deg) translate3d(-4px, -6px, 0);
+  }
+}
+
+@keyframes cover-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes cta-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes cta-aura-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 14px 34px -6px rgba(79, 70, 229, 0.48),
+      0 5px 0 0 #3730a3,
+      0 0 0 0 rgba(99, 102, 241, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 18px 42px -4px rgba(99, 102, 241, 0.7),
+      0 5px 0 0 #3730a3,
+      0 0 0 8px rgba(99, 102, 241, 0);
+  }
+}
+
+@keyframes cta-offer-aura {
+  0%,
+  100% {
+    box-shadow:
+      0 14px 36px -6px rgba(255, 138, 0, 0.62),
+      0 5px 0 0 #c2410c,
+      0 0 0 0 rgba(253, 224, 71, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 18px 46px -4px rgba(255, 180, 0, 0.85),
+      0 5px 0 0 #c2410c,
+      0 0 0 9px rgba(253, 224, 71, 0);
+  }
+}
+
+@keyframes arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes tile-pop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+
+.animate-gradient-drift {
+  animation: gradient-drift 14s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 5.2s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 6s ease-in-out infinite;
+}
+
+.animate-float-orbit {
+  animation: float-orbit 7s ease-in-out infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 10s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: twinkle-spin 3.4s ease-in-out infinite;
+}
+
+.animate-character-bob {
+  animation: character-bob 3.6s ease-in-out infinite;
+}
+
+.animate-character-wave {
+  transform-origin: 70% 80%;
+  animation: character-wave 2.6s ease-in-out infinite;
+}
+
+.animate-workbook-float {
+  animation: workbook-float 5.5s ease-in-out infinite;
+}
+
+.animate-page-sway-right {
+  animation: page-sway-right 5.5s ease-in-out infinite;
+}
+
+.animate-page-sway-left {
+  animation: page-sway-left 6s ease-in-out infinite;
+}
+
+.animate-cover-sheen {
+  animation: cover-sheen 6s ease-in-out infinite;
+}
+
+.animate-arrow-nudge {
+  animation: arrow-nudge 1.6s ease-in-out infinite;
+}
+
+.animate-tile-pop {
+  animation: tile-pop 3s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.cta-glow-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-glow-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  animation: cta-sheen 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cta-hero-aura {
+  animation: cta-aura-pulse 2.8s ease-in-out infinite;
+}
+
+.cta-offer-aura {
+  animation: cta-offer-aura 2.6s ease-in-out infinite;
+}
+
+/* Scroll reveal helper: never hides content permanently */
+.reveal-item {
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-pending {
+  opacity: 0.01;
+  transform: translate3d(0, 26px, 0) scale(0.97);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-gradient-drift,
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-float-orbit,
+  .animate-cloud-drift,
+  .animate-sparkle,
+  .animate-character-bob,
+  .animate-character-wave,
+  .animate-workbook-float,
+  .animate-page-sway-right,
+  .animate-page-sway-left,
+  .animate-cover-sheen,
+  .animate-arrow-nudge,
+  .animate-tile-pop,
+  .animate-marquee,
+  .cta-hero-aura,
+  .cta-offer-aura,
+  .cta-glow-button::after {
+    animation: none !important;
+  }
+
+  .reveal-item,
+  .reveal-pending,
+  .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
